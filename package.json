@@ -19,7 +19,7 @@
     "generate:web-icons": "python3 scripts/generate_web_icons.py",
     "sync:web-icons-unicode": "node scripts/sync-web-icons-unicode.js",
     "generate:platforms": "python3 scripts/generate_platforms.py",
-    "generate:android": "python3 scripts/generate_android_xml.py",
+    "generate:android": "python3 scripts/generate_android_xml.py && python3 scripts/generate_android_icons.py",
     "generate:ios": "python3 scripts/generate_ios.py",
     "generate:flutter": "python3 scripts/generate_flutter_dart.py",
     "generate:ttf": "python3 scripts/flatten_svg_for_font.py && fontforge -script scripts/generate_ttf_from_svg.py",

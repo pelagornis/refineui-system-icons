@@ -54,6 +54,7 @@ npm run build:all
 |--------|------------|---------|
 | `generate_platforms.py` | `generate:platforms` | **오케스트레이터** |
 | `generate_android_xml.py` | `generate:android` | Android drawable XML |
+| `generate_android_icons.py` | (via `generate:android`) | Android `RefineUIIcons` typed API |
 | `generate_ios.py` | `generate:ios` | iOS font constants + xcassets |
 | `generate_font_platform_icons.py` | (via platforms/ios) | Flutter Dart + iOS Swift font enum |
 | `generate_ios_assets.py` | (via platforms/ios) | iOS Assets.xcassets |

@@ -1,3 +1,8 @@
+## 0.5.2
+
+- Add a typed Android `RefineUIIcons` API with chrome aliases such as `Search`
+- Generate Android icon constants from the library vector drawables
+
 ## 0.5.1
 
 - Updated all platform versions to 0.5.1

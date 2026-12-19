@@ -132,12 +132,19 @@ const font = getFontFamily("regular");
 
 ### 🤖 Android
 
+```kotlin
+import com.pelagornis.refineui.icons.RefineUIIcons
+
+imageView.setImageResource(RefineUIIcons.Add.resId)
+imageView.setImageResource(RefineUIIcons.Heart32Filled.resId)
+```
+
 ```xml
 <!-- Use generated XML drawables -->
 <ImageView
     android:layout_width="24dp"
     android:layout_height="24dp"
-    android:src="@drawable/ic_add_24_regular" />
+    android:src="@drawable/add_24_regular" />
 
 <!-- Or use vector drawables -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

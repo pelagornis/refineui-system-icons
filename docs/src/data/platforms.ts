@@ -72,6 +72,15 @@ function toCamel(slug: string): string {
   return [first, ...rest.map((word) => word.charAt(0).toUpperCase() + word.slice(1))].join('');
 }
 
+/** `local-language` → `LocalLanguage` */
+function toPascal(slug: string): string {
+  return slug
+    .split('-')
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join('');
+}
+
 function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
@@ -235,7 +244,7 @@ Image(refineUIIcon: .${toCamel(icon.slug)}${size}${capitalize(style)})
     coordinate: 'com.pelagornis:refineui-system-icons',
     version: REGISTRY_VERSIONS.maven,
     summary:
-      'Vector drawables published to Maven Central. Minimum SDK 24. The Maven release trails the npm packages.',
+      'Typed `RefineUIIcons` plus vector drawables, published to Maven Central. Minimum SDK 24. The Maven release trails the npm packages.',
     steps: [
       {
         title: 'Add the dependency',
@@ -249,11 +258,9 @@ dependencies {
       },
     ],
     iconUsage: ({ icon, style, size }) =>
-      `<ImageView
-    android:layout_width="${size}dp"
-    android:layout_height="${size}dp"
-    android:src="@drawable/ic_refineui_${toSnake(icon.slug)}_${size}_${style}"
-    android:contentDescription="${icon.label}" />`,
+      `import com.pelagornis.refineui.icons.RefineUIIcons
+
+imageView.setImageResource(RefineUIIcons.${toPascal(icon.slug)}${size}${capitalize(style)}.resId)`,
   },
   {
     id: 'flutter',

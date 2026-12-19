@@ -189,7 +189,10 @@ def generate_android_xml() -> bool:
                 total += 2
 
     print(f"✅ Android XML done: wrote {total} files ({missing} size/style gaps, {empty} empty-path SVGs)")
-    return True
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from generate_android_icons import generate_android_icons
+
+    return generate_android_icons()
 
 
 if __name__ == "__main__":

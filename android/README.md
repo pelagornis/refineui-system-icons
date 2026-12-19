@@ -91,6 +91,20 @@ dependencies {
     android:tint="@color/primary_color" />
 ```
 
+### Typed icons (`RefineUIIcons`)
+
+The library ships the same `RefineUIIcons` type as iOS. Use short chrome names or the full size/style cases:
+
+```kotlin
+import com.pelagornis.refineui.icons.RefineUIIcons
+
+iconView.setImageResource(RefineUIIcons.Home.resId)
+iconView.setImageResource(RefineUIIcons.Search24Regular.resId)
+iconView.setImageResource(RefineUIIcons.HeartFilled.resId)
+```
+
+XML and `R.drawable.home_24_regular` still work.
+
 ### Programmatic Usage
 
 ```kotlin
@@ -101,7 +115,7 @@ class MainActivity : AppCompatActivity() {
 
         // Set icon programmatically
         val iconView = findViewById<ImageView>(R.id.icon_view)
-        iconView.setImageResource(R.drawable.home_24_regular)
+        iconView.setImageResource(RefineUIIcons.Home24Regular.resId)
 
         // With custom tint
         iconView.setColorFilter(ContextCompat.getColor(this, R.color.primary_color))
